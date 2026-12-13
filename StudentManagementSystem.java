@@ -35,9 +35,9 @@ public class StudentManagementSystem {
             System.out.println("2. View Students");
             System.out.println("3. Search Student");
             System.out.println("4. Delete Student");
-            System.out.println("5. Exit");
-            System.out.print("Enter your choice: ");
-
+            System.out.println("5. Update Student");
+            System.out.println("6. Save & Exit");
+            System.out.print("Enter choice: ");
             int choice = sc.nextInt();
             sc.nextLine(); // consume newline
 
@@ -59,8 +59,13 @@ public class StudentManagementSystem {
                     break;
 
                 case 5:
+                    updateStudent(sc);
+                    break;
+
+                case 6:
                     saveToFile();
-                    System.out.println("Saved & Exited!");
+                    System.out.println("Data saved. Exiting...");
+                    sc.close();
                     return;
 
                 default:
@@ -80,6 +85,7 @@ public class StudentManagementSystem {
 
         System.out.print("Enter Age: ");
         int age = sc.nextInt();
+        sc.nextLine();
 
         students.add(new Student(roll, name, age));
         System.out.println("Student Added Successfully!");
@@ -101,6 +107,7 @@ public class StudentManagementSystem {
     static void searchStudent(Scanner sc) {
         System.out.print("Enter Roll No to search: ");
         int roll = sc.nextInt();
+        sc.nextLine();
 
         for (Student s : students) {
             if (s.rollNo == roll) {
@@ -115,6 +122,7 @@ public class StudentManagementSystem {
     static void deleteStudent(Scanner sc) {
         System.out.print("Enter Roll No to delete: ");
         int roll = sc.nextInt();
+        sc.nextLine();
 
         Iterator<Student> it = students.iterator();
 
@@ -126,6 +134,33 @@ public class StudentManagementSystem {
             }
         }
         System.out.println("Student not found!");
+    }
+
+    // Update student
+    public static void updateStudent(Scanner sc) {
+        System.out.print("Enter Roll Number to update: ");
+        int rollNo = sc.nextInt();
+        sc.nextLine(); // Clear newline buffer
+
+        for (Student s : students) {
+            if (s.rollNo == rollNo) {
+                System.out.println("Current Details -> Name: " + s.name + ", Age: " + s.age);
+
+                System.out.print("Enter New Name: ");
+                String newName = sc.nextLine();
+
+                System.out.print("Enter New Age: ");
+                int newAge = sc.nextInt();
+                sc.nextLine();
+
+                s.name = newName;
+                s.age = newAge;
+
+                System.out.println("Student details updated successfully!");
+                return;
+            }
+        }
+        System.out.println("Student with Roll Number " + rollNo + " not found.");
     }
 
     // Save to file
@@ -140,7 +175,7 @@ public class StudentManagementSystem {
         bw.close();
     }
 
- 
+    // Load from file
     static void loadFromFile() throws Exception {
         File file = new File(FILE_NAME);
         if (!file.exists()) return;
